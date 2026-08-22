@@ -95,15 +95,15 @@ public interface RunWithSCM<JobT extends Job<JobT, RunT>,
             return calculateCulprits();
         }
 
-            Set<String> ids = getCulpritIds();
-            final Set<String> culpritIds;
-            if (ids == null) {
-                culpritIds = Set.of();
-            } else {
-                culpritIds = Collections.unmodifiableSet(defensiveCopy(ids));
-            }
+        Set<String> ids = getCulpritIds();
+        final Set<String> culpritIds;
+        if (ids == null) {
+            culpritIds = Set.of();
+        } else {
+            culpritIds = Collections.unmodifiableSet(defensiveCopy(ids));
+        }
 
-        return new AbstractSet<User>() {
+        return new AbstractSet<>() {
             @Override
             public Iterator<User> iterator() {
                 return new AdaptedIterator<>(culpritIds.iterator()) {
