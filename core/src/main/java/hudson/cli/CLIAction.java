@@ -40,6 +40,8 @@ import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -276,12 +278,14 @@ public class CLIAction implements UnprotectedRootAction, StaplerProxy {
         private final PipedOutputStream stdinMatch = new PipedOutputStream();
         private final Authentication authentication;
 
-        private static final Map<String, Locale> AVAILABLE_LOCALES = new ConcurrentHashMap<>();
+        private static final Map<String, Locale> AVAILABLE_LOCALES;
 
         static {
+            Map<String, Locale> byName = new HashMap<>();
             for (Locale l : Locale.getAvailableLocales()) {
-                AVAILABLE_LOCALES.put(l.toString(), l);
+                byName.put(l.toString(), l);
             }
+            AVAILABLE_LOCALES = Collections.unmodifiableMap(byName);
         }
 
         ServerSideImpl(PlainCLIProtocol.Output out, Authentication authentication) throws IOException {
